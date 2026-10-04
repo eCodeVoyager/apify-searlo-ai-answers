@@ -1,0 +1,47 @@
+{
+    "$schema": "https://apify.com/schemas/v1/input.ide.json",
+    "title": "Searlo AI Answers",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "apiKey": {
+            "title": "Searlo API key",
+            "type": "string",
+            "description": "Your Searlo API key. It starts with sk_. Get one with 3,000 free credits at <a href=\"https://searlo.tech\" target=\"_blank\">searlo.tech</a>. Searlo credits are billed to this key.",
+            "editor": "textfield",
+            "isSecret": true
+        },
+        "prompts": {
+            "title": "Prompts",
+            "type": "array",
+            "description": "Questions to ask, one per line, written the way a person would ask them.",
+            "editor": "stringList",
+            "prefill": ["What is the best CRM for a small agency?"]
+        },
+        "engines": {
+            "title": "AI engines",
+            "type": "array",
+            "description": "Each prompt is asked on every engine you pick. Credits per answer: ChatGPT 8, Copilot 8, Grok 6, AI Mode 5, Gemini 4, Perplexity 2. An engine that is switched off returns an error item and uses no credits.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["chatgpt", "copilot", "gemini", "grok", "aimode", "perplexity"],
+                "enumTitles": ["ChatGPT", "Copilot", "Gemini", "Grok", "AI Mode", "Perplexity"]
+            },
+            "default": ["chatgpt"]
+        },
+        "brands": {
+            "title": "Brands to track",
+            "type": "array",
+            "description": "Optional. Brand names or domains, one per line. Each answer then says whether it names the brand and whether a cited source matches it.",
+            "editor": "stringList"
+        },
+        "freshAnswers": {
+            "title": "Fresh answers only",
+            "type": "boolean",
+            "description": "Ask again even if the same prompt was answered in the last hour. Each fresh answer is charged.",
+            "default": false
+        }
+    },
+    "required": ["apiKey", "prompts"]
+}

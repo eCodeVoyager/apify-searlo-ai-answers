@@ -1,0 +1,22 @@
+{
+    "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+    "actorSpecification": 1,
+    "name": "searlo-ai-answers",
+    "title": "Searlo AI Answers",
+    "description": "Ask ChatGPT, Gemini, Copilot, Grok, AI Mode or Perplexity your prompts and get each answer with the sources it cited, plus whether your brands were mentioned. Uses your own Searlo API key.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "js-empty"
+    },
+    "inputSchema": "./input_schema.json",
+    "outputSchema": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "minMemoryMbytes": 128,
+    "maxMemoryMbytes": 1024,
+    "defaultMemoryMbytes": 256,
+    "dockerfile": "../Dockerfile",
+    "readme": "../README.md"
+}
