@@ -1,7 +1,9 @@
 import { isFatal } from './searlo.js';
 import { cleanList, mapLimit } from './util.js';
 
-export const ENGINES = ['chatgpt', 'copilot', 'gemini', 'grok', 'aimode', 'perplexity'];
+// The engines the Searlo API serves. Perplexity is not offered: it is switched
+// off on the API. The live list is GET /search/capabilities.
+export const ENGINES = ['chatgpt', 'gemini', 'copilot', 'aimode', 'grok'];
 
 const citedText = (entries) =>
     entries
@@ -26,7 +28,8 @@ export function brandMentions(brands, answer, citations, sources) {
 /**
  * Ask each prompt on each chosen AI answer engine. One dataset item per
  * prompt and engine, with the answer, its citations and the cited domains.
- * Credits per answer depend on the engine.
+ * Each answer is billed in Searlo credits to the user's key; the price per
+ * answer is on https://searlo.tech/pricing.
  */
 export async function run({ input, client, pushData, log }) {
     const prompts = cleanList(input.prompts);

@@ -1,8 +1,8 @@
 # Searlo AI Answers
 
-Live answers from AI answer engines as clean JSON. Ask **ChatGPT, Copilot, Gemini, Grok, AI Mode or Perplexity** your prompts, the way a person would, and get each **answer with the sources it cited** and the cited domains. Add your **brands** and every answer also says whether it **names your brand** and whether it **cites your site**.
+Live answers from AI answer engines as clean JSON. Ask **ChatGPT, Gemini, Microsoft Copilot, Google AI Mode or Grok** your prompts, the way a person would, and get each **answer with the sources it cited** and the cited domains. Add your **brands** and every answer also says whether it **names your brand** and whether it **cites your site**.
 
-It calls the [Searlo](https://searlo.tech) API with **your own Searlo API key**, so you see every credit in your Searlo dashboard. New Searlo accounts get **3,000 free credits** and no card is needed.
+It calls the [Searlo API](https://searlo.tech) with **your own Searlo API key**, so every credit shows up in your Searlo dashboard. [Sign up](https://dashboard.searlo.tech/auth) to get a key: new accounts get free credits and no card is needed.
 
 ## What you can use it for
 
@@ -13,7 +13,7 @@ It calls the [Searlo](https://searlo.tech) API with **your own Searlo API key**,
 
 ## How to use it
 
-1. Create a Searlo account at [searlo.tech](https://searlo.tech) and copy your API key (it starts with `sk_`).
+1. Create a Searlo account at [dashboard.searlo.tech](https://dashboard.searlo.tech/auth) and copy your API key (it starts with `sk_`).
 2. Paste the key into **Searlo API key**. Apify stores it encrypted.
 3. Add your **prompts**, one per line.
 4. Pick the **AI engines**. Each prompt is asked on every engine you pick.
@@ -41,8 +41,15 @@ One dataset item per prompt and engine:
     "prompt": "What is the best CRM for a small agency?",
     "engine": "gemini",
     "answer": "For a small agency, **HubSpot** and **Pipedrive** are the most common picks...",
-    "citations": [{ "title": "Best CRMs for agencies", "link": "https://www.pipedrive.com/en/blog/best-crm" }],
-    "sources": [{ "domain": "pipedrive.com" }],
+    "citations": [
+        {
+            "index": 1,
+            "title": "Best CRMs for agencies",
+            "url": "https://www.pipedrive.com/en/blog/best-crm",
+            "domain": "pipedrive.com"
+        }
+    ],
+    "sources": ["pipedrive.com"],
     "related": ["crm for creative agencies"],
     "cached": false,
     "fetchedAt": "2026-10-04T12:00:00.000Z",
@@ -53,36 +60,26 @@ One dataset item per prompt and engine:
 }
 ```
 
+`citations` lists each cited page (`url`, `title`, `domain`); `sources` is the list of cited domains, for share-of-voice counts. `answer` is the answer in Markdown.
+
 If an engine cannot answer, the dataset gets an item with the `prompt`, the `engine` and the `error`, and the run continues.
 
 ## Pricing
 
-A run has two costs:
+The Actor itself is free. A run has two costs:
 
-- **Searlo credits**, billed to your Searlo API key, per answer:
-
-    | Engine     | Credits per answer |
-    | ---------- | ------------------ |
-    | ChatGPT    | 8                  |
-    | Copilot    | 8                  |
-    | Grok       | 6                  |
-    | AI Mode    | 5                  |
-    | Gemini     | 4                  |
-    | Perplexity | 2                  |
-
-    For example, 50 prompts on ChatGPT and Gemini is 50 × (8 + 4) = 600 credits. An engine that is switched off returns an error item and uses no credits.
-
-- **Apify platform usage** for the run itself, as with any Actor. The Actor runs in 256 MB by default and mostly waits on the API.
-
-Searlo credits cost from $0.80 per 1,000 (5,000 credits for $3.99) down to $0.20 per 1,000 on the largest pack, so the example above costs between $0.12 and $0.48 in credits. Current prices: [searlo.tech/pricing](https://searlo.tech/pricing).
+- **Searlo credits**, billed to your Searlo API key, per answer. Each prompt is asked once on every engine you pick, so a run uses prompts × engines answers. An engine that is switched off returns an error item and uses no credits, and failed calls are refunded. Credits per answer and pack prices: [searlo.tech/pricing](https://searlo.tech/pricing).
+- **Apify platform usage** for the run itself, as with any Actor. The Actor runs in 256 MB by default and mostly waits on the API, so this is small.
 
 ## Speed and freshness
 
-An AI answer often takes 20 to 70 seconds. The Actor asks 3 at a time and waits up to 150 seconds for each. Searlo keeps an answer for one hour: the same prompt on the same engine within the hour returns that answer (`cached: true`). Turn on **Fresh answers only** to ask again; each fresh answer is charged.
+An AI answer often takes 20 to 70 seconds. The Actor asks 3 at a time and waits up to 150 seconds for each. Searlo keeps an answer for one hour: the same prompt on the same engine within the hour returns that answer (`cached: true`), billed like any other answer. Turn on **Fresh answers only** to ask the engine again instead.
 
 ## FAQ
 
-**Do I need a Searlo account?** Yes. The Actor uses your Searlo API key and your credits. Sign up at [searlo.tech](https://searlo.tech); new accounts get 3,000 free credits.
+**Do I need a Searlo account?** Yes. The Actor uses your Searlo API key and your credits. [Sign up](https://dashboard.searlo.tech/auth); new accounts get free credits.
+
+**Which engines are available?** ChatGPT, Gemini, Microsoft Copilot, Google AI Mode and Grok. Perplexity is not offered. The live list is the free [`/search/capabilities`](https://searlo.tech/docs) endpoint.
 
 **Why do two runs give different answers?** AI engines generate a new answer each time. That variation is what AI visibility tracking measures, so run the same prompts on a schedule and compare.
 
@@ -92,4 +89,6 @@ An AI answer often takes 20 to 70 seconds. The Actor asks 3 at a time and waits 
 
 **Other Searlo Actors:** **Searlo Search Results** (web, news, image and shopping results, or the full results page) and **Searlo Places and Reviews** (local businesses with their reviews).
 
-**Support:** hello@searlo.tech
+**Support:** hello@searlo.tech · [API docs](https://searlo.tech/docs)
+
+Searlo is independent and not affiliated with or endorsed by OpenAI, Google, Microsoft or xAI. All trademarks belong to their owners.

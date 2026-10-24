@@ -1,6 +1,6 @@
 {
     "name": "searlo-ai-answers",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "private": true,
     "type": "module",
     "description": "Apify Actor: answers from AI answer engines with their cited sources, from the Searlo API, using your own Searlo API key.",
@@ -26,5 +26,24 @@
         "eslint-config-prettier": "^10.1.8",
         "prettier": "^3.9.9",
         "vitest": "^5.0.3"
-    }
+    },
+    "homepage": "https://searlo.tech",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/searlo/apify-searlo-ai-answers.git"
+    },
+    "keywords": [
+        "apify",
+        "actor",
+        "searlo",
+        "ai visibility",
+        "chatgpt",
+        "gemini",
+        "copilot",
+        "ai mode",
+        "grok",
+        "aeo",
+        "geo",
+        "llm citations"
+    ]
 }

@@ -9,11 +9,12 @@ const answerFor = (engine) => ({
     searchParameters: { q: 'best crm', type: 'ai', engine },
     answer: `${engine} says HubSpot and Pipedrive.`,
     answerMarkdown: `**${engine}** says HubSpot and Pipedrive.`,
+    // The API's shape: citations carry url and domain; sources is the list of cited domains.
     citations: [
-        { title: 'Best CRMs', link: 'https://www.pipedrive.com/en/blog/best-crm' },
-        { title: 'Review', link: 'https://example.com/crm-review' },
+        { index: 1, title: 'Best CRMs', url: 'https://www.pipedrive.com/en/blog/best-crm', domain: 'pipedrive.com' },
+        { index: 2, title: 'Review', url: 'https://example.com/crm-review', domain: 'example.com' },
     ],
-    sources: [{ domain: 'pipedrive.com' }, { domain: 'example.com' }],
+    sources: ['pipedrive.com', 'example.com'],
     related: ['crm for agencies'],
     model: 'auto',
     cached: false,
@@ -79,24 +80,24 @@ describe('AI answers', () => {
 
     it('records an engine that fails and keeps going', async () => {
         const { pushed, result } = await execute(
-            { prompts: ['q'], engines: ['perplexity', 'chatgpt'] },
+            { prompts: ['q'], engines: ['grok', 'chatgpt'] },
             {
                 '/search/ai': (url) =>
-                    url.searchParams.get('engine') === 'perplexity'
+                    url.searchParams.get('engine') === 'grok'
                         ? [
-                              503,
+                              403,
                               {
                                   success: false,
-                                  code: 'SERVICE_UNAVAILABLE',
-                                  message: 'perplexity is switched off on this deployment.',
+                                  code: 'FEATURE_NOT_AVAILABLE',
+                                  message: 'grok is switched off on this deployment.',
                                   retryable: false,
                               },
                           ]
                         : [200, answerFor('chatgpt')],
             },
         );
-        const failed = pushed.find((p) => p.engine === 'perplexity');
-        expect(failed).toEqual({ prompt: 'q', engine: 'perplexity', error: expect.stringMatching(/switched off/) });
+        const failed = pushed.find((p) => p.engine === 'grok');
+        expect(failed).toEqual({ prompt: 'q', engine: 'grok', error: expect.stringMatching(/switched off/) });
         expect(pushed.find((p) => p.engine === 'chatgpt').answer).toMatch(/chatgpt/);
         expect(result.statusMessage).toMatch(/1 failed/);
     });
@@ -108,6 +109,14 @@ describe('AI answers', () => {
                 { '/search/ai': () => [402, { success: false, message: 'Insufficient credits.' }] },
             ),
         ).rejects.toThrow(/Not enough Searlo credits/);
+    });
+
+    it('does not offer Perplexity, which the API has switched off', async () => {
+        const { calls } = await execute(
+            { prompts: ['q'], engines: ['perplexity'] },
+            { '/search/ai': () => [200, answerFor('chatgpt')] },
+        );
+        expect(calls.map((c) => c.params.engine)).toEqual(['chatgpt']);
     });
 
     it('accepts plain strings as sources', () => {

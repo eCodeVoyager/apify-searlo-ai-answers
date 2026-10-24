@@ -4,14 +4,33 @@
     "fields": {
         "type": "object",
         "properties": {
-            "prompt": { "type": "string" },
-            "engine": { "type": "string" },
-            "answer": { "type": "string" },
-            "citations": { "type": "array" },
-            "sources": { "type": "array" },
-            "brandMentions": { "type": "array" },
-            "cached": { "type": "boolean" },
-            "error": { "type": "string" }
+            "prompt": {
+                "type": "string"
+            },
+            "engine": {
+                "type": "string"
+            },
+            "answer": {
+                "type": "string"
+            },
+            "citations": {
+                "type": "array"
+            },
+            "sources": {
+                "type": "array",
+                "items": {
+                    "type": "string"
+                }
+            },
+            "brandMentions": {
+                "type": "array"
+            },
+            "cached": {
+                "type": "boolean"
+            },
+            "error": {
+                "type": "string"
+            }
         }
     },
     "views": {
@@ -23,14 +42,38 @@
             "display": {
                 "component": "table",
                 "properties": {
-                    "prompt": { "label": "Prompt", "format": "text" },
-                    "engine": { "label": "Engine", "format": "text" },
-                    "answer": { "label": "Answer", "format": "text" },
-                    "sources": { "label": "Cited domains", "format": "array" },
-                    "citations": { "label": "Citations", "format": "array" },
-                    "brandMentions": { "label": "Brand mentions", "format": "array" },
-                    "cached": { "label": "Cached", "format": "boolean" },
-                    "error": { "label": "Error", "format": "text" }
+                    "prompt": {
+                        "label": "Prompt",
+                        "format": "text"
+                    },
+                    "engine": {
+                        "label": "Engine",
+                        "format": "text"
+                    },
+                    "answer": {
+                        "label": "Answer",
+                        "format": "text"
+                    },
+                    "sources": {
+                        "label": "Cited domains",
+                        "format": "array"
+                    },
+                    "citations": {
+                        "label": "Citations",
+                        "format": "array"
+                    },
+                    "brandMentions": {
+                        "label": "Brand mentions",
+                        "format": "array"
+                    },
+                    "cached": {
+                        "label": "Cached",
+                        "format": "boolean"
+                    },
+                    "error": {
+                        "label": "Error",
+                        "format": "text"
+                    }
                 }
             }
         }

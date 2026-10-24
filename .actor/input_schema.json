@@ -7,7 +7,7 @@
         "apiKey": {
             "title": "Searlo API key",
             "type": "string",
-            "description": "Your Searlo API key. It starts with sk_. Get one with 3,000 free credits at <a href=\"https://searlo.tech\" target=\"_blank\">searlo.tech</a>. Searlo credits are billed to this key.",
+            "description": "Your Searlo API key (it starts with sk_). Sign up at <a href=\"https://dashboard.searlo.tech/auth\" target=\"_blank\">dashboard.searlo.tech</a>: new accounts get free credits and no card is needed. Each answer is billed in Searlo credits to this key; see <a href=\"https://searlo.tech/pricing\" target=\"_blank\">searlo.tech/pricing</a>.",
             "editor": "textfield",
             "isSecret": true
         },
@@ -21,12 +21,12 @@
         "engines": {
             "title": "AI engines",
             "type": "array",
-            "description": "Each prompt is asked on every engine you pick. Credits per answer: ChatGPT 8, Copilot 8, Grok 6, AI Mode 5, Gemini 4, Perplexity 2. An engine that is switched off returns an error item and uses no credits.",
+            "description": "Each prompt is asked on every engine you pick, and each answer is billed. Credits per answer: <a href=\"https://searlo.tech/pricing\" target=\"_blank\">searlo.tech/pricing</a>. An engine that is switched off returns an error item and uses no credits.",
             "editor": "select",
             "items": {
                 "type": "string",
-                "enum": ["chatgpt", "copilot", "gemini", "grok", "aimode", "perplexity"],
-                "enumTitles": ["ChatGPT", "Copilot", "Gemini", "Grok", "AI Mode", "Perplexity"]
+                "enum": ["chatgpt", "gemini", "copilot", "aimode", "grok"],
+                "enumTitles": ["ChatGPT", "Gemini", "Microsoft Copilot", "Google AI Mode", "Grok"]
             },
             "default": ["chatgpt"]
         },
@@ -39,7 +39,7 @@
         "freshAnswers": {
             "title": "Fresh answers only",
             "type": "boolean",
-            "description": "Ask again even if the same prompt was answered in the last hour. Each fresh answer is charged.",
+            "description": "Ask again even if the same prompt was answered in the last hour. A fresh answer is charged like any other.",
             "default": false
         }
     },
