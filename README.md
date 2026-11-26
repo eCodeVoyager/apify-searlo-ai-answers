@@ -1,6 +1,6 @@
 # Searlo AI Answers
 
-Live answers from AI answer engines as clean JSON. Ask **ChatGPT, Gemini, Microsoft Copilot, Google AI Mode or Grok** your prompts, the way a person would, and get each **answer with the sources it cited** and the cited domains. Add your **brands** and every answer also says whether it **names your brand** and whether it **cites your site**.
+Live answers from AI answer engines as clean JSON. Ask **ChatGPT, Gemini or Microsoft Copilot** your prompts, the way a person would, and get each **answer with the sources it cited** and the cited domains. Add your **brands** and every answer also says whether it **names your brand** and whether it **cites your site**.
 
 It calls the [Searlo API](https://searlo.tech) with **your own Searlo API key**, so every credit shows up in your Searlo dashboard. [Sign up](https://dashboard.searlo.tech/auth) to get a key: new accounts get free credits and no card is needed.
 
@@ -79,7 +79,7 @@ An AI answer often takes 20 to 70 seconds. The Actor asks 3 at a time and waits 
 
 **Do I need a Searlo account?** Yes. The Actor uses your Searlo API key and your credits. [Sign up](https://dashboard.searlo.tech/auth); new accounts get free credits.
 
-**Which engines are available?** ChatGPT, Gemini, Microsoft Copilot, Google AI Mode and Grok. Perplexity is not offered. The live list is the free [`/search/capabilities`](https://searlo.tech/docs) endpoint.
+**Which engines are available?** ChatGPT, Gemini and Microsoft Copilot. The live list is the free [`/search/capabilities`](https://searlo.tech/docs) endpoint.
 
 **Why do two runs give different answers?** AI engines generate a new answer each time. That variation is what AI visibility tracking measures, so run the same prompts on a schedule and compare.
 

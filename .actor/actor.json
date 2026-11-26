@@ -3,7 +3,7 @@
     "actorSpecification": 1,
     "name": "searlo-ai-answers",
     "title": "Searlo AI Answers",
-    "description": "Ask ChatGPT, Gemini, Copilot, Google AI Mode or Grok your prompts and get each answer with the sources it cited, plus whether your brands were mentioned. Track AI visibility. Uses your own Searlo API key.",
+    "description": "Ask ChatGPT, Gemini or Copilot your prompts and get each answer with the sources it cited, plus whether your brands were mentioned. Track AI visibility. Uses your own Searlo API key.",
     "version": "0.2",
     "buildTag": "latest",
     "meta": {
