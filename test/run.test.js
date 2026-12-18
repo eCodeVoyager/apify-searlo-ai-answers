@@ -80,24 +80,24 @@ describe('AI answers', () => {
 
     it('records an engine that fails and keeps going', async () => {
         const { pushed, result } = await execute(
-            { prompts: ['q'], engines: ['grok', 'chatgpt'] },
+            { prompts: ['q'], engines: ['copilot', 'chatgpt'] },
             {
                 '/search/ai': (url) =>
-                    url.searchParams.get('engine') === 'grok'
+                    url.searchParams.get('engine') === 'copilot'
                         ? [
                               403,
                               {
                                   success: false,
                                   code: 'FEATURE_NOT_AVAILABLE',
-                                  message: 'grok is switched off on this deployment.',
+                                  message: 'copilot is switched off on this deployment.',
                                   retryable: false,
                               },
                           ]
                         : [200, answerFor('chatgpt')],
             },
         );
-        const failed = pushed.find((p) => p.engine === 'grok');
-        expect(failed).toEqual({ prompt: 'q', engine: 'grok', error: expect.stringMatching(/switched off/) });
+        const failed = pushed.find((p) => p.engine === 'copilot');
+        expect(failed).toEqual({ prompt: 'q', engine: 'copilot', error: expect.stringMatching(/switched off/) });
         expect(pushed.find((p) => p.engine === 'chatgpt').answer).toMatch(/chatgpt/);
         expect(result.statusMessage).toMatch(/1 failed/);
     });

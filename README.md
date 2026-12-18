@@ -91,4 +91,4 @@ An AI answer often takes 20 to 70 seconds. The Actor asks 3 at a time and waits 
 
 **Support:** hello@searlo.tech · [API docs](https://searlo.tech/docs)
 
-Searlo is independent and not affiliated with or endorsed by OpenAI, Google, Microsoft or xAI. All trademarks belong to their owners.
+Searlo is independent and not affiliated with or endorsed by OpenAI, Google or Microsoft. All trademarks belong to their owners.

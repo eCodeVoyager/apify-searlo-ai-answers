@@ -1,9 +1,8 @@
 import { isFatal } from './searlo.js';
 import { cleanList, mapLimit } from './util.js';
 
-// The engines the Searlo API serves. Perplexity is not offered: it is switched
-// off on the API. The live list is GET /search/capabilities.
-export const ENGINES = ['chatgpt', 'gemini', 'copilot', 'aimode', 'grok'];
+// The engines the Searlo API serves.
+export const ENGINES = ['chatgpt', 'gemini', 'copilot'];
 
 const citedText = (entries) =>
     entries
